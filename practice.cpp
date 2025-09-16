@@ -1,23 +1,28 @@
 #include<iostream>
+#include<string>
 using namespace std;
 int main(){
-    int arr[100];
-    cout<<"enter elemnts for array, -1 for stop"<<endl;
-    int n=0;
-    for(int i=0;i<100;i++){
-        cin>>arr[i];
-         n++;
-        if(arr[i]==-1){
-            break;
-        }
-    int key;
-    cout<<"enter key to search"<<endl;
-    cin>>key;
-    cout<<"key found at index "<<endl;
-    for(int i=0;i<n;i++){
-        if(arr[i]==key){
-            cout<<i<<" ";            
-        }       
+    string str;
+    cout<<"enter text"<<endl;
+    getline(cin, str);
+    cout<<"enter pattern to search"<<endl;
+    string pattern;
+    getline(cin, pattern);
+    if (pattern.empty()){
+        cout<<"pattern is empty"<<endl;
+        return 0;
+    }
+    int position = (int)(str.find(pattern));
+    if (position == 0){
+        cout<<"pattern found at begining "<<endl;}
+    else if(position > 0){
+        cout<<"pattern found at position "<<position<<endl;
     }   
+    else if(position == (int)(str.size() - pattern.size())){
+        cout<<"pattern found at end "<<endl;
+    }
+    else{
+        cout<<"pattern not found"<<endl;
+    }
     return 0;
 }
